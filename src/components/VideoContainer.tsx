@@ -19,7 +19,7 @@ export function VideoContainer(props: VideoContainerProps) {
             muted={props.muted}
             autoPlay={props.autoplay}
             className={
-              props.bordered ? "rounded-lg border border-[#D9DDE1]" : ""
+              props.bordered ? "rounded-lg border border-stone-200" : ""
             }
           >
             <source src={vid} type="video/mp4" />

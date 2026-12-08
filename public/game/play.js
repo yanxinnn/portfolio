@@ -119,7 +119,7 @@ function preload() {
     variables.playerIdle1,
     variables.playerIdle3,
     variables.playerIdle1,
-    variables.playerIdle3
+    variables.playerIdle3,
   );
   playerRun = loadAnimation(
     variables.playerRun1,
@@ -129,7 +129,7 @@ function preload() {
     variables.playerRun1,
     variables.playerRun4,
     variables.playerRun3,
-    variables.playerRun2
+    variables.playerRun2,
   );
 
   // Characters
@@ -139,7 +139,7 @@ function preload() {
     variables.yanxinIdle1,
     variables.yanxinIdle3,
     variables.yanxinIdle1,
-    variables.yanxinIdle3
+    variables.yanxinIdle3,
   );
 
   // Sounds
@@ -153,27 +153,27 @@ function preload() {
     variables.grassBlade1,
     variables.grassBlade2,
     variables.grassBlade3,
-    variables.grassBlade2
+    variables.grassBlade2,
   );
   whiteTpFrames = loadAnimation(
     variables.whiteTp1,
     variables.whiteTp2,
-    variables.whiteTp3
+    variables.whiteTp3,
   );
   greenTpFrames = loadAnimation(
     variables.greenTp1,
     variables.greenTp2,
-    variables.greenTp3
+    variables.greenTp3,
   );
   redTpFrames = loadAnimation(
     variables.redTp1,
     variables.redTp2,
-    variables.redTp3
+    variables.redTp3,
   );
   purpleTpFrames = loadAnimation(
     variables.purpleTp1,
     variables.purpleTp2,
-    variables.purpleTp3
+    variables.purpleTp3,
   );
 
   // UX/UI
@@ -182,25 +182,25 @@ function preload() {
     variables.floatIt1,
     variables.floatIt2,
     variables.floatIt3,
-    variables.floatIt4
+    variables.floatIt4,
   );
   roomFrames = loadAnimation(
     variables.room1,
     variables.room2,
     variables.room3,
-    variables.room2
+    variables.room2,
   );
   inertiaFrames = loadAnimation(
     variables.inertia1,
     variables.inertia2,
     variables.inertia3,
-    variables.inertia4
+    variables.inertia4,
   );
   askAppsFrames = loadAnimation(
     variables.askApps1,
     variables.askApps2,
     variables.askApps3,
-    variables.askApps4
+    variables.askApps4,
   );
   // acornStationFrames = loadImage(variables.acorn1);
 
@@ -209,18 +209,18 @@ function preload() {
     variables.outcast1,
     variables.outcast1,
     variables.outcast1,
-    variables.outcast2
+    variables.outcast2,
   );
   missileCommandFrames = loadAnimation(
     variables.missileCommand1,
     variables.missileCommand2,
-    variables.missileCommand3
+    variables.missileCommand3,
   );
   wizardsJourneyFrames = loadAnimation(
     variables.wizardsJourney1,
     variables.wizardsJourney2,
     variables.wizardsJourney3,
-    variables.wizardsJourney4
+    variables.wizardsJourney4,
   );
 
   // 3D Modeling + Animation
@@ -278,7 +278,7 @@ function setup() {
     platformsGroup[firstInteractionPlatform].position.x,
     window.innerHeight - 200,
     100,
-    100
+    100,
   );
   yanxin.addAnimation("idle", yanxinIdle);
 
@@ -474,7 +474,7 @@ function setup() {
     platformsGroup[2].position.x,
     window.innerHeight - 200,
     100,
-    100
+    100,
   );
   player.addAnimation("idle", playerIdle);
   player.addAnimation("run", playerRun);
@@ -669,9 +669,9 @@ function draw() {
           -gradientRange,
           gradientRange,
           0,
-          1
-        )
-      )
+          1,
+        ),
+      ),
     );
   } else if (player.position.x >= gameSection) {
     document.getElementById("locationMessage").innerHTML = "Game Design";
@@ -688,9 +688,9 @@ function draw() {
           -gradientRange,
           gradientRange,
           0,
-          1
-        )
-      )
+          1,
+        ),
+      ),
     );
   } else if (player.position.x >= uiUxSection) {
     document.getElementById("locationMessage").innerHTML = "UX/UI Design";
@@ -707,9 +707,9 @@ function draw() {
           -gradientRange,
           gradientRange,
           0,
-          1
-        )
-      )
+          1,
+        ),
+      ),
     );
   } else {
     document.getElementById("locationMessage").style.visibility = "hidden";
@@ -847,7 +847,7 @@ function draw() {
       petalsGroup[i].remove();
       let randomX = random(
         player.position.x - window.innerWidth / 2,
-        player.position.x + window.innerWidth / 2 + 100
+        player.position.x + window.innerWidth / 2 + 100,
       );
       let randomY = random(-100, 0);
       let petalX = random(-0.75, -1.8);
@@ -963,7 +963,7 @@ function interactText({ textContent, target, hover }) {
     rectY + PADDING - KEY_SPACING_Y,
     KEY_SPACING_X + keyWidth + KEY_SPACING_X,
     TEXT_HEIGHT + KEY_SPACING_Y * 2,
-    4
+    4,
   );
   fill(255, 255, 255);
   text(key, cursorX + KEY_SPACING_X, textY);
@@ -991,7 +991,7 @@ function displayText({
     textContent,
     target.position.x - length / 2 + custom,
     target.position.y - hover + hoveramnt,
-    length
+    length,
   );
 }
 
@@ -1013,7 +1013,7 @@ function typeWriter({
       textContent.substring(0, cursorIndex),
       target.position.x - length / 2 + customX,
       target.position.y - hover,
-      length
+      length,
     );
     if (timer % 2 == 0) {
       cursorIndex++;
@@ -1023,7 +1023,7 @@ function typeWriter({
       textContent,
       target.position.x - length / 2 + customX,
       target.position.y - hover,
-      length
+      length,
     );
     typeWriterComplete = true;
   }
@@ -1047,7 +1047,7 @@ function chatBox({
     target.position.y - hover + hoveramnt,
     length,
     height,
-    5
+    5,
   );
 }
 
@@ -1073,7 +1073,7 @@ function handleYanxinInteraction() {
       alpha: 80,
     });
     displayText({
-      textContent: "Yanxin",
+      textContent: "Naomi",
       target: yanxin,
       hover: yanxinChatBoxHeight + yanxinTextHover,
       length: yanxinTextLength,
@@ -1159,7 +1159,7 @@ function createTp({
     platformsGroup[positionIndex].position.x + additionalOffsetX,
     window.innerHeight - 190,
     86,
-    80
+    80,
   );
   tpSprite.addAnimation("static", frames);
 
@@ -1190,7 +1190,7 @@ function createProject({
     groupSection + groupOffsetX,
     windowHeight - (150 + height / 2),
     width,
-    height
+    height,
   );
   projectSprite.addAnimation("static", frames);
   projectSprite.animation.frameDelay = frameDelay;
@@ -1261,7 +1261,7 @@ function slideShow(project) {
         document
           .getElementById("expandedSlideImage")
           .removeChild(
-            document.getElementById("expandedSlideImage").firstChild
+            document.getElementById("expandedSlideImage").firstChild,
           );
       }
     } else if (imageName.endsWith("mov")) {

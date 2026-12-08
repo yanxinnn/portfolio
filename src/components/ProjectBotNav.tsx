@@ -15,14 +15,16 @@ export function ProjectBotNav(props: ProjectBotNavProps) {
       {props.prevProjectLink && (
         <Link
           href={props.prevProjectLink}
-          className="hover:text-lightAccent-300"
+          className="group hover:text-lightAccent-300"
         >
           <div className="flex flex-row flex-wrap gap-x-4 items-center justify-start">
             <ArrowIcon className="transform scale-[-1]" />
 
             <div className="text-left">
-              <p>Previous</p>
-              <h2>{props.prevProjectName}</h2>
+              <p className="group-hover:text-lightAccent-300">Previous</p>
+              <h2 className="group-hover:text-lightAccent-300">
+                {props.prevProjectName}
+              </h2>
             </div>
           </div>
         </Link>
@@ -34,12 +36,14 @@ export function ProjectBotNav(props: ProjectBotNavProps) {
       {props.nextProjectLink && (
         <Link
           href={props.nextProjectLink}
-          className="hover:text-lightAccent-300"
+          className="group hover:text-lightAccent-300"
         >
           <div className="flex flex-row flex-wrap-reverse gap-x-4 items-center justify-end">
             <div className="text-right">
-              <p>Next</p>
-              <h2>{props.nextProjectName}</h2>
+              <p className="group-hover:text-lightAccent-300">Next</p>
+              <h2 className="group-hover:text-lightAccent-300">
+                {props.nextProjectName}
+              </h2>
             </div>
 
             <ArrowIcon />

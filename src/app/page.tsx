@@ -6,63 +6,74 @@ import { Header } from "@/components/Header";
 export default function Home() {
   return (
     <div className="bg-[#fff1ea] flex flex-col items-center">
-      {/* Header */}
+      {/* Header (already px-4 sm:px-8 md:px-12 in globals.css) */}
       <Header />
 
       {/* Intro */}
-      <div className="flex flex-col md:flex-row pt-10 md:pt-24 gap-6 lg:gap-12 max-w-[48rem] mx-8 sm:mx-20">
-        <div className="flex flex-col gap-10 pb-4 md:pb-40">
-          <h1 className="text-earthy-500">Hey, I'm Yanxin (yang-sheen)!</h1>
+      <div className="flex flex-col md:flex-row pt-10 md:pt-24 gap-6 lg:gap-12 max-w-[48rem] mx-4 sm:mx-20">
+        <div className="flex flex-col gap-6 pb-4 md:pb-40">
+          <h1 className="text-earthy-500">Hey, I'm Naomi!</h1>
 
-          <h4 className="leading-9">
-            A <span className="text-accent">UX Designer and Developer</span>{" "}
-            passionate about creating{" "}
-            <span className="textGradient">impactful</span>,{" "}
+          <p className="text-stone-550 text-base md:text-lg leading-7 md:leading-8">
+            A <span className="text-accent">Product Designer</span> bridging
+            design and development,
+            <br className="hidden sm:block" /> making complex products feel{" "}
+            <span className="textGradient">simple</span>,{" "}
             <span className="textGradient">delightful</span>, and{" "}
-            <span className="textGradient">human</span> experiences.
-          </h4>
+            <span className="textGradient">human</span>.
+          </p>
         </div>
 
         <img
           src="/images/yanxin.gif"
-          alt="A pixelated Yanxin GIF"
+          alt="A pixelated Naomi GIF"
           className="transform scale-x-[-1] object-none self-end bg-auto"
         />
       </div>
 
       {/* Projects */}
-      <div className="bg-white self-stretch pt-16 pb-24 px-8 sm:px-12">
+      <div className="bg-white self-stretch pt-16 pb-24 px-4 sm:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 max-w-[62rem] m-auto gap-x-5 gap-y-12">
+          <ProjectCard
+            title="Internal Tools Design System"
+            pageLink="internal-tools-design-system"
+            image="images/internalTools/internalTools.png"
+            backgroundColor="bg-[#CFE5CE]"
+            tags={["Design System", "Design Engineering"]}
+            description="Code-ready component repo letting AI-assisted engineering teams build on-brand internal apps in under 30 minutes."
+          />
+
+          <ProjectCard
+            title="Wysh Life Insurance Flow"
+            pageLink="wysh-life-insurance-flow"
+            image="/images/wyshLifeInsuranceFlow/wyshLifeInsuranceFlow.png"
+            backgroundColor="bg-[#F9DCD2]"
+            tags={["Product Design", "User Research"]}
+            description="Research-driven redesign of the quote-to-purchase application that cut form errors by 67%."
+          />
+
+          <ProjectCard
+            title="Lifecycle Recovery Journeys"
+            pageLink="lifecycle-recovery-journeys"
+            image="images/lifecycleRecoveryJourneys/lifecycleRecoveryJourneys.png"
+            backgroundColor="bg-[#F6F0BD]"
+            tags={["Lifecycle Design", "Email Design System"]}
+            description="Automated Braze email and SMS flows across the life insurance funnel that drove up to 48% conversion, built on a modular system."
+          />
+
           <ProjectCard
             title="Pypeline"
             pageLink="pypeline"
             image="images/pypeline/pypeline.png"
-            backgroundColor="bg-[#D1D8F3]"
-            tags={["SaaS", "Data Lifecycle Management"]}
-            description="A SaaS application empowering data professionals to streamline data lifecycle operations."
-          />
-
-          <ProjectCard
-            title="BunkBuds"
-            pageLink="bunkbuds"
-            image="images/bunkBuds/bunkBuds.png"
-            backgroundColor="bg-[#F6F0BD]"
-            tags={["Mobile App", "Social Networking"]}
-            description="A mobile app helping young adults in cities find the perfect roommate."
-          />
-          <ProjectCard
-            title="Float-it Notes"
-            pageLink="float-it-notes"
-            image="images/floatitNotes/floatitNotes.png"
-            backgroundColor="bg-[#BEE6EE]"
-            tags={["Chrome Extension", "Productivity"]}
-            description="A Chrome extension helping students to keep track of their tasks in a stress-free way."
+            backgroundColor="bg-[#D5DDF9]"
+            tags={["Product Design", "Design Engineering"]}
+            description="Drag-and-drop data workflow builder for fintech teams that cut client setup time by up to 60%."
           />
         </div>
       </div>
 
       {/* Link to interactive portfolio */}
-      <div className="flex flex-col sm:flex-row pt-12 md:pt-20 gap-0 sm:gap-16 lg:gap-40 mx-8 sm:mx-12">
+      <div className="flex flex-col sm:flex-row pt-12 md:pt-20 gap-0 sm:gap-16 lg:gap-40 mx-4 sm:mx-12">
         <img
           src="/images/bunny.gif"
           alt="A pixelated bunny GIF"
@@ -82,9 +93,9 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="bg-earthy-500 self-stretch text-white flex justify-center py-3">
-        <div className="font-body font-normal text-base">
-          Coded with &#10084; by Yanxin Jiang
+      <div className="bg-earthy-500 self-stretch text-white flex justify-center py-3 px-4">
+        <div className="font-body font-normal text-sm">
+          Coded with ❤ + good vibes
         </div>
       </div>
     </div>

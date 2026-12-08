@@ -5,7 +5,7 @@ export function CopyEmailButton() {
   const [alertVisible, setAlertVisible] = useState(false);
 
   const handleButtonClick = () => {
-    navigator.clipboard.writeText("yanxinjiang@live.com");
+    navigator.clipboard.writeText("naomi.yxj@gmail.com");
     setAlertVisible(true);
 
     setTimeout(() => {

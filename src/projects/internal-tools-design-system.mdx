@@ -1,0 +1,310 @@
+---
+title: "Internal Tools Design System"
+description: "Code-ready components for AI-assisted engineering teams"
+myRole: "Product Designer, Design Engineer"
+team: "1 designer, with senior engineer reviews"
+myTools: "Figma, Claude, Claude Code, Playwright, HTML/CSS"
+backgroundColor: "#CFE5CE"
+backgroundColorLight: "#EBF5EB"
+topBannerImage: "/images/internalTools/internalTools.png"
+bottomBannerImage: "/images/internalTools/internalTools-bot.png"
+
+nextProjectName: "Wysh Life Insurance Flow"
+nextProjectLink: "wysh-life-insurance-flow"
+---
+
+## Overview
+
+The Internal Tools Design System gives Wysh's AI-assisted engineering team one shared foundation for building consistent, accessible, and on-brand internal tools.
+
+<div className="text-center mx-8 md:mx-24 my-2">
+
+### I designed, specced, and coded the design system solo, from Figma to a GitHub repo.
+
+</div>
+
+As Wysh shifted toward company-wide efficiency and AI-assisted workflows, the engineering team began rapidly building new internal tools. While designing one of those tools, I saw an opportunity to create a unified component library, so I pitched it to the CTO and got the green light. Now, the system is available to all engineers, letting them build internal tools faster across the company.
+
+<div className="impactCards">
+  <div
+    className="impactCard"
+    style={{ backgroundColor: frontmatter.backgroundColor }}
+  >
+    <span className="impactNumber">43</span>
+    <span className="impactLabel">Components, each specced and tested</span>
+  </div>
+  <div
+    className="impactCard"
+    style={{ backgroundColor: frontmatter.backgroundColor }}
+  >
+    <span className="impactNumber">100%</span>
+    <span className="impactLabel">Of components built to WCAG 2.2 AA</span>
+  </div>
+  <div
+    className="impactCard"
+    style={{ backgroundColor: frontmatter.backgroundColor }}
+  >
+    <span className="impactNumber">&lt;30 min</span>
+    <span className="impactLabel">To apply the system to an existing tool</span>
+  </div>
+</div>
+
+<div
+  className="projectColorBlock"
+  style={{ backgroundColor: frontmatter.backgroundColorLight }}
+>
+  ## Problem 
+  
+  Wysh’s small engineering team used AI to build internal tools fast, but without a shared standard, every app came out inconsistent and generic.
+  - **Wrong system for the job.** Wysh’s consumer design system wasn't built for data-dense workflows, forcing engineers and AI agents to improvise layouts and styling.
+  - **Unreliable AI output.** As the sole designer, I couldn't review every new tool being built. Without explicit specs, interactions and styling started to drift across apps.
+  - **Limited engineering bandwidth.** Building and maintaining a traditional, full-scale design system wasn't realistic for a lean team like ours.
+
+</div>
+
+<br />
+
+## Process
+
+### 1. Setting up the token foundation
+
+I started with the core tokens and rules every component would inherit:
+
+- **Two-tier color system.** Semantic tokens (e.g., `text-primary`) mapped to primitives (e.g., `gray-800`) for simple, controlled global updates.
+
+- **Typography built for data density.** Clean, high-legibility typefaces for easy scanability.
+
+- **Internal-ready iconography.** A Lucide-based icon set with brand logos for daily tools like Jira, Slack, and GitHub.
+
+- **Consistent layout and motion scales.** Shared tokens for spacing, border radius, shadows, z-index layering, and animation keep layouts predictable across every tool.
+
+- **Built-in accessibility.** Visible focus rings, full keyboard and screen reader support, and reduced-motion rules for every component.
+
+<br />
+<ImageContainer
+  images={["/images/internalTools/internalTools_foundations.png"]}
+  description="The foundation every component is built on"
+/>
+
+<br />
+
+### 2. Turning Figma tokens to code
+
+Here's how I prevented hand-off errors from Figma to code:
+
+1. **Define in Figma.** I created and tested all token values directly in Figma.
+2. **Pull into JSON.** Using Figma's MCP connection, Claude Code extracted the tokens into `tokens.json` with usage notes so AI agents know when to apply each one.
+3. **Build into CSS.** A build script turns the JSON into `tokens.css`, the file apps actually use.
+4. **Check every component.** A token checker fails any component that uses a raw value instead of a token, preventing stray values from slipping in.
+
+<br />
+
+### 3. Standardizing component specs & tests
+
+Because AI agents fill any gaps with guesses, all 43 components follow a strict 11-section template, paired with a live preview and Playwright tests that check keyboard navigation, focus states, and Figma measurements.
+
+<br />
+
+<ImageContainer
+  images={["/images/internalTools/internalTools_spec.png"]}
+  description="The 11-section template for every component spec"
+  className="max-w-3xl"
+  bordered
+  shadowed
+/>
+
+<br />
+
+To keep the library maintainable as a solo designer, I enforced three documentation rules:
+
+- **Single source of truth for shared patterns.** Common behaviors (labels, validation, error states) live in one shared doc so rules never drift across components.
+
+- **Composable building blocks.** Complex components reuse smaller base ones, like sharing the same Close button across Modals, Toasts, and Side Panels.
+
+- **Include copy rules.** Every spec includes guidelines for tone, structure, and length so messaging across apps sounds cohesive.
+
+<br />
+
+<ImageContainer
+  images={["/images/internalTools/internalTools_structure.png"]}
+  description="The design system's folder structure"
+  className="max-w-3xl"
+  bordered
+  shadowed
+/>
+
+<br />
+
+<div
+  className="projectColorBlock"
+  style={{ backgroundColor: frontmatter.backgroundColorLight }}
+>
+
+## Key Decisions
+
+### Designing components for data-dense workflows
+
+<br />
+
+<div 
+  className="frictionCard" 
+  style={{ "--background-color": frontmatter.backgroundColor }}
+>
+
+#### The Friction
+
+- **A consumer design system was too loose and bulky for data-heavy tools.** Wysh's existing system was built with large text, generous padding, and loud visuals, making scanning dense information difficult.
+
+</div>
+
+<br />
+
+#### The Fix
+
+- **Built new foundations for density.** I designed the new system to fit more data on screen, including tighter typography, smaller spacing scales, and more compact form inputs. Here are two examples:
+  - **Collapsible side rail.** Navigation collapses to labeled icons to maximize screen width, and overlays the page on smaller viewports instead of squeezing tables.
+
+  <br />
+
+  <ImageContainer
+    images={["/images/internalTools/internalTools_nav.png"]}
+    description="Navigation: Top bar vs. side rail"
+    className="max-w-3xl"
+    bordered
+    shadowed
+  />
+
+  <br />
+
+  {/* prettier-ignore-start */}
+  - **Modularized the Table component.** Table was split into composable sub-components like Cell, Row, and Pagination, with a template demonstrating how to assemble them.{/* prettier-ignore-end */}
+
+  <br />
+
+  <ImageContainer
+    images={["/images/internalTools/internalTools_table.png"]}
+    description="The Table component is made from smaller parts"
+    className="max-w-3xl"
+    bordered
+    shadowed
+  />
+
+<br />
+
+<hr className="divider" />
+
+### Pairing the design system with page-specific specs
+
+To test the system in practice, I applied it to our first internal use case: an AI tool that turns meeting transcripts into actionable findings for project managers.
+
+<br />
+
+<div 
+  className="frictionCard" 
+  style={{ "--background-color": frontmatter.backgroundColor }}
+>
+
+#### The Friction
+
+- **Components alone aren't enough to prevent AI clutter.** Even with clean UI building blocks, letting AI generate full screens without layout rules resulted in noisy screens with extra text and redundant buttons.
+
+</div>
+
+<br />
+
+#### The Fix
+
+- **Wrote focused page specs instead of letting AI guess.** Because the core components were already defined in the design system, I could skip basic UI details and focus page specs entirely on information hierarchy and core PM actions.
+
+  <br />
+
+  **Example #1 - 'Findings' page** (where PMs review generated action items)
+  - I focused on cutting redundant information and extra buttons to remove visual clutter, leaving just enough context for a quick decision upfront and moving details to the next screen.
+
+  <br />
+
+  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
+    <ImageContainer
+      images={["/images/internalTools/internalTools_before.png"]}
+      description="Before: AI-generated layout on the consumer system"
+      bordered
+      shadowed
+    />
+    <ImageContainer
+      images={["/images/internalTools/internalTools_after.png"]}
+      description="After: Decluttered layout focused on core PM decisions"
+      bordered
+      shadowed
+    />
+  </div>
+
+  <br />
+
+  **Example #2 - 'Run history' page** (where PMs track processed meetings)
+  - I replaced tall list rows with the new Table component so PMs can scan more runs at once. I also made run statuses easier to spot by swapping tiny colored dots for labeled badges (flagging failed or held runs that need attention) and simplified bulky 'Run in progress' cards down to a clean 'Running' status.
+
+  <br />
+
+  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
+    <ImageContainer
+      images={["/images/internalTools/internalTools_runs-before.png"]}
+      description="Before: Low-density list"
+      bordered
+      shadowed
+    />
+    <ImageContainer
+      images={["/images/internalTools/internalTools_runs-after.png"]}
+      description="After: Scannable status table"
+      bordered
+      shadowed
+    />
+  </div>
+
+<br />
+
+<hr className="divider" />
+
+### Writing strict, token-level specs
+
+Instead of leaving component usage open to interpretation, I documented exact tokens, states, and layout rules so both engineers and AI coding tools could apply the system reliably.
+
+<br />
+
+<div 
+  className="frictionCard" 
+  style={{ "--background-color": frontmatter.backgroundColor }}
+>
+
+#### The Friction
+
+- **Loose specs lead to AI inconsistencies.** When design rules are vague, AI coding agents guess at spacing, colors, and states, creating messy UI.
+
+</div>
+
+<br />
+
+#### The Fix
+
+- **Stress-tested the specs with almost no prompting.** To see how well the documentation held up in practice, another engineer fed my component specs into their AI agent with virtually no instructions beyond "use this."
+
+  <div className="text-center mx-8 md:mx-24 my-2">
+
+  ### Using the new system, the agent turned generic screens into polished, on-brand UI in under 30 minutes.
+
+  </div>
+
+  Because the rules were explicit, the agent didn't have to guess at styling or states. It also clarified where human UX judgment still matters. AI can handle component styling effortlessly, while page-level decisions like user flows and screen hierarchy still need a designer.
+
+<br />
+
+</div>
+
+<br />
+
+## Reflections and Learnings
+
+Building this design system taught me a lot about how to make AI actually reliable in product design. Here are my biggest takeaways:
+
+- **AI handles consistency, so designers can focus on judgment.** AI is great at generating UI quickly, but without clear rules, it improvises and creates errors at scale. Defining exact tokens and component specs took out that guesswork, letting me spend less time policing UI details and more time on flows and the overall experience.
+
+- **Figma and code work best hand-in-hand.** Figma is where I find it easiest to tweak the fine details, while code lets me quickly test interactions that static screens can't. Seeing things in action often sent me back to Figma to refine the design, so each one made the other stronger.

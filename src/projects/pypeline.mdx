@@ -1,204 +1,228 @@
 ---
 title: "Pypeline"
-description: "Data Lifecycle Management Platform"
-myRole: "UX Designer, \nFront-end Developer"
+description: "Drag-and-drop builder for complex data workflows"
+myRole: "Product Designer, \nFront-end Developer"
 team: "3 product managers, \n1 designer, 17+ engineers"
-myTools: "Figma, JavaScript, React, HTML/CSS, Bitbucket, JIRA"
+myTools: "Figma, JavaScript, React, HTML/CSS, Bitbucket, Jira"
 backgroundColor: "#D5DDF9"
-backgroundColorLight: "#EEF1FD"
+backgroundColorLight: "#F0F2FE"
 topBannerImage: "/images/pypeline/pypeline.png"
 bottomBannerImage: "/images/pypeline/pypeline-bot.png"
 
-nextProjectName: "BunkBuds"
-nextProjectLink: "bunkbuds"
+prevProjectName: "Lifecycle Recovery Journeys"
+prevProjectLink: "lifecycle-recovery-journeys"
 ---
 
-# Overview
+## Overview
 
-Pypeline is a cloud-based software tool designed to help data professionals streamline their data handling. This project aims to make managing, cleaning, and transforming data simple through an intuitive, no-code platform.
+Pypeline is a no-code platform that lets financial data teams replace Excel and stitched-together ETL tools with visual data workflows.
 
-### I was the sole designer on the founding team.
+<div className="text-center mx-8 md:mx-24 my-2">
 
-I joined the Pypeline team as a UX designer on a global team of over 20, including product managers, software developers, data scientists, and DevOps engineers. For a year and a half, I oversaw all aspects of the end-to-end UX design process, ensuring the seamless delivery of a comprehensive and user-centric product.
-
-<div className="projectColorBlock" style={{backgroundColor: frontmatter.backgroundColorLight}}>
-# Problem
-
-**Many financial data professionals struggle with inefficiencies and reliability issues handling large volumes of data due to outdated tools and manual processes.**
-
-<br />
-
-For financial institutions handling large volumes of transactions daily, seamless access, processing, and integration of large datasets at scale are crucial. However, current solutions used by data professionals often rely heavily on Excel, manual processes, and a complex array of ETL (Extract, Transform, and Load) tools, leading to inefficiencies, risks to data reliability, and increased costs.
-
-# Goal
-
-**Provide data professionals with intuitive, transparent, and streamlined management of their data lifecycles.**
+### I owned the full product experience and built a component system that cut build time from weeks to days.
 
 </div>
 
-# Process
+I was the founding and sole designer on a global team of 20+ across product, engineering, and data science for a year and a half, working side by side with developers and shipping front-end code.
 
-#### Defining objectives with the product team
+<div className="impactCards">
+  <div
+    className="impactCard"
+    style={{ backgroundColor: frontmatter.backgroundColor }}
+  >
+    <span className="impactNumber">&lt;1 week</span>
+    <span className="impactLabel">
+      Core node build time, down from 2–6 weeks
+    </span>
+  </div>
+  <div
+    className="impactCard"
+    style={{ backgroundColor: frontmatter.backgroundColor }}
+  >
+    <span className="impactNumber">50+</span>
+    <span className="impactLabel">Drag-and-drop data transformations</span>
+  </div>
+  <div
+    className="impactCard"
+    style={{ backgroundColor: frontmatter.backgroundColor }}
+  >
+    <span className="impactNumber">60%</span>
+    <span className="impactLabel">Faster client setup than legacy systems</span>
+  </div>
+</div>
 
-At the beginning of the project, I collaborated with product managers to shape the product vision, understand our stakeholders and their needs, and create an initial roadmap with core features and time estimates for Pypeline’s MVP release.
+<div className="projectColorBlock" style={{ backgroundColor: frontmatter.backgroundColorLight }}>
 
-## Researching existing data lifecycle management solutions
+## Problem
 
-In addition to working with the product team, I also researched 8 similar solutions for data lifecycle management. I took note of their capabilities, targeted users, selling factor(s) that sets them apart from others in the field, and branding/UI. Some had free trial offerings that I signed up for to get a better sense of an end user’s experience.
+**Financial data teams are forced to manage high-volume daily transactions across Excel and a patchwork of legacy ETL tools.**
 
 <br />
 
-This competitive analysis was useful in gaining insight into the landscape Pypeline was entering and the expectations around standard data management tools. It also helped inspire ideas for additional features that would enhance or improve upon the strengths and weaknesses of existing solutions.
+Studies show that 90% of teams still depend on spreadsheets for core operations. These manual handoffs between disconnected tools create bottlenecks, human error, and unreliable data.
+
+</div>
 
 <br />
+
+<div className="splitContent">
+
+## Process
+
+### 1. Aligning on the MVP roadmap
+
+At the start of the project, I worked with product managers to shape the product vision, understand stakeholder needs, and plan a MVP roadmap with core features and engineering timelines.
+
+<br />
+
+### 2. Researching existing tools
+
+I evaluated 8 existing data management tools, using trials to experience them firsthand. By analyzing their core features, target users, and UI patterns to understand user expectations, I found opportunities to make Pypeline even easier to use.
+
+</div>
+
+<br />
+
 <ImageContainer
-  images={["/images/pypeline/pypeline-competitors.png"]}
+  images={["/images/pypeline/pypeline_competitors.png"]}
   description="Similar data lifecycle management solutions researched"
   bordered
+  shadowed
 />
-
-## Laying out product sitemap and user flows
-
-To organize and account for all of the planned product features, I created a sitemap detailing the application’s screens and functionalities available on each. Various user flows were made depicting the steps users with different goals would take during their app experience.
 
 <br />
 
-These artifacts helped ensure that certain features were available to users at relevant times and served as a reference for creating the initial wireframes.
+### 3. Mapping architecture and user flows
 
-## Conducting regular user testing throughout design iterations
+To organize all planned features without overwhelming users, I mapped out the app's sitemap and key user flows. These diagrams helped make sure important tools appeared at the right moments and gave us a clear blueprint for our initial wireframes.
 
-Throughout Pypeline's development, I conducted user surveys, interviews, contextual inquiries, and A/B testing with over 15 participants to ensure that our solution effectively meets the needs of data professionals. Participants included both experienced client-facing team members and individuals with little to no knowledge of data lifecycles. Insights gathered from these sessions were used to enhance Pypeline's adoptability
-and usability for users with varying levels of software familiarity.
+<br />
+
+<div
+  className="projectColorBlock"
+  style={{ backgroundColor: frontmatter.backgroundColorLight }}
+>
+
+## Key Decisions
+
+### Making complex workflows scannable
+
+Throughout the design process, I ran surveys, contextual inquiries, and A/B tests with 15+ participants, ranging from beginners to seasoned data professionals, to make sure Pypeline was intuitive across all skill levels.
+
+<br />
+
+Testing uncovered a major usability bottleneck in Pypeline’s drag-and-drop canvas, the screen where users connect 50+ configurable transformation nodes to build workflows.
 
 <br />
 
 <ImageContainer
-  images={["/images/pypeline/pypeline-notes.png"]}
-  description="Various notes from brainstorming sessions and user testing"
+  images={["/images/pypeline/pypeline_joinSandbox.png"]}
+  description="Example of a 'Join' node in the canvas"
   bordered
+  shadowed
 />
 
 <br />
 
-An example of design chages made based on user feedback is the UI of nodes in the sandbox.
+Double-clicking any node opens a split-screen configuration modal:
+
+- **Left (form):** Users configure transformation settings.
+- **Right (data grid):** Users preview live data updates after the transformation runs.
 
 <br />
 
-The sandbox, a core feature of Pypeline, is the drag-and-drop workspace where users can visualize and build data transformation workflows. It provides users access to over 50 configurable data transformations via draggable “nodes”, with each node representing a step in the overall workflow.
-
-<br />
 <ImageContainer
-  images={["/images/pypeline/pypeline-joinSandbox.png"]}
-  description='Example of a "Join" node in the sandbox'
+  images={["/images/pypeline/pypeline_joinModal.png"]}
+  description="Modal for 'Join' node opened on double-click"
   bordered
+  shadowed
 />
 
 <br />
 
-When the node is double-clicked, it opens up a modal with 2 sections that shows the details of that particular step:
+<div 
+  className="frictionCard" 
+  style={{ "--background-color": frontmatter.backgroundColor }}
+>
 
-- The form section (left) is where users can configure their data transformation settings.
-- The data grid section (right) shows a preview of the data after the transformation has been applied.
+#### The Friction
 
-<br />
-<ImageContainer
-  images={["/images/pypeline/pypeline-joinModal.png"]}
-  description='Modal for "Join" node opened on double-click'
-  bordered
-/>
+- <strong>Hidden node sub-types.</strong> Nodes like 'Join' support multiple
+  operations (Inner, Outer, Vertical Union, Horizontal Union), yet the canvas
+  only showed a generic title and record count, forcing users to double-click
+  into modals or manually rename every node to be more descriptive, which
+  created tedious work and oversized, cluttered nodes.
 
-<br />
-
-Some nodes, such as the “Join” node, offer multiple types of data transformations that can be selected using the first dropdown menu in the modal's form section.
-
-<br />
-In our case, the “Join” node offers 4 types:
-
-- Inner
-- Outer
-- Vertical Union
-- Horizontal Union
-
-<br />
-
-The problem with the initial node UI was that it only showed the node's name and
-the number of data records. For nodes with multiple types of transformations, users had to double-click on the node to see the selected type in its modal.
-
-<br />
-<div className="flex justify-center *:w-[13rem]">
-  <ImageContainer
-    images={["/images/pypeline/pypeline-oldNode.png"]}
-    description='Initial "Join" node UI'
-  />
 </div>
 
 <br />
 
-While a roundabout solution was renaming nodes to include the transformation type (ex. renaming "Join" to "Join - Vertical Union"), it was a tedious and repetitive task and resulted in long, bulky node names. User testing revealed that users found information on transformation type useful, but the additional steps required to access it was a point of friction.
+#### The Fix
 
-<br />I addressed these issues in the new node designs by directly showing the
-transformation type on the node UI in the sandbox.
+- **Display sub-type on node.** While it was a small UI change, its impact compounded across complex pipelines, making large workflows much easier to audit at a glance.
 
-### The new node UI simplified access to transformation type details and received 100% positive user feedback in testing.
+<div className="text-center mx-8 md:mx-24 my-2">
+
+### Showing operation types directly on nodes reduced clicks, improved workflows readability, and received 100% positive user feedback.
+
+</div >
 
 <br />
 
-This change improved accessibility to valuable information and removed the need for node renaming. All test users reported that the inclusion of transformation types significantly enhanced their sandbox experience.
-
-<br />
 <div className="flex flex-wrap gap-x-20 gap-y-4 justify-center items-end *:w-[13rem]">
   <ImageContainer
-    images={["/images/pypeline/pypeline-oldNode.png"]}
-    description='Initial "Join" node UI'
+    images={["/images/pypeline/pypeline_oldNode.png"]}
+    description="Before: Generic title only"
   />
   <ImageContainer
-    images={["/images/pypeline/pypeline-newNode.png"]}
-    description='New "Join" node UI'
+    images={["/images/pypeline/pypeline_newNode.png"]}
+    description="After: Sub-type visible"
   />
 </div>
 
-## Facilitating the design-to-development process
-
-Throughout the project, I worked closely with the engineering team, using my technical background to enhance our communication and workflow efficiency.
-
 <br />
-My key contributions to the design-to-development process were:
 
-- **Providing detailed design documentation.** I outlined all UI elements, interactions, and user flows with clear guidelines for smooth and accurate implementation.
+<hr className="divider" />
 
-- **Having regular team check-ins.** I ensured aligment on design specifications, requirements, and technical constraints among all team members through frequent one-on-one conversations and team meetings.
-
-- **Solving design implementation challenges with developers.** During development, we encountered various roadblocks, particularly with the implemention of node modals. I collaborated with developers to achieve an 80-90% reduction in development time for this major component - from 2 to 6 weeks down to just a few days to 1 week per node.
-
-- **Actively contributing to front-end development.** I streamlined development efficiency by 10% by developing application features, user authentication pages, and resolving design alignment issues and bugs in JavaScript, React, HTML, and CSS.
+### Creating a consistent experience across 50+ transformations
 
 <br />
 
-# Reflections and Learnings
+<div 
+  className="frictionCard" 
+  style={{ "--background-color": frontmatter.backgroundColor }}
+>
 
-Working on this project was an incredible experience that greatly contributed to my growth and development as a designer and developer. Here are my top 3 takeaways!
+#### The Friction
 
-## 1. Taking ownership and fostering a UX design culture.
+- **Fragmented, one-off modal designs.** Early shifting requirements led to each node’s configuration modal being designed and built in isolation, even though over time, it became clear that most transformations relied on similar steps. This siloed approach created inconsistent user experiences and became our biggest engineering bottleneck.
 
-As the sole designer on the team, I developed my leadership by taking ownership of the designs and promoting a culture of inclusivity, collective ownership, and open communication.
+</div>
 
 <br />
-This included:
 
-- Advocating for UX best practices through presentations, one-on-one conversations, and clear documentation.
-- Promoting early cross-functional collaboration to address the needs of all stakeholders.
-- Ensuring regular communication and feedback sessions throughout the design process.
+#### The Fix
 
-## 2. Creating and maintaining a design system.
+- **Unified modal layouts and components.** I audited existing modals and replaced one-off designs with modular form patterns. This gave users a predictable interface across every node and let engineers assemble new modals quickly.
 
-My experience as the founding designer provided me with invaluable insights into creating and managing a consistent, scalable design system.
+<div className="text-center mx-8 md:mx-24 my-2">
 
-<br />I learned to prioritize:
+### Standardizing node modals with reusable components cut engineering build times from 2–6 weeks down to under a week.
 
-- Following best practices for design system management.
-- Conducting regular audits to ensure consistency and effectiveness.
-- Staying updated on new tools and technologies to enhance design and development efficiency.
+</div>
 
-## 3. Adapting to evolving business requirements.
+- **Delivered specs and production code.** I created detailed design specs for engineers and coded directly in React, JavaScript, HTML, and CSS to build features, align layouts, and fix UI bugs.
 
-One of the key challenges our team faced was adjusting to the dynamic nature of business requirements. As the project progressed, shifting business priorities and new stakeholder demands required us to adjust our design direction and feature prioritization. This experience highlighted the importance of effective communication and setting clear objectives and timelines at the start of each sprint, while also remaining flexible to changes.
+</div>
+
+<br />
+
+## Reflections and Learnings
+
+As Pypeline’s sole founding designer, I wore many hats, from leading product design to writing production front-end code. Here are my biggest takeaways:
+
+- **Building UX buy-in as a team of one.** Being the only designer meant bringing others into the process early. By hosting regular check-ins, sharing clear documentation, and walking stakeholders through my design decisions, I built trust and kept everyone aligned.
+
+- **Treating a design system as a living product.** Creating a system from the ground up takes ongoing effort. Running regular audits and keeping up with new front-end tools helped ensure our components stayed clean, scalable, and easy for developers to use.
+
+- **Staying adaptable when priorities shift.** Business requirements changed frequently during development. Setting clear sprint goals kept the team focused, while designing modular components made it easy to adapt our UI without starting over.

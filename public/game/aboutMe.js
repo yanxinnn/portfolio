@@ -31,7 +31,7 @@ function preload() {
     ripple7,
     x,
     x,
-    x
+    x,
   );
   lilypadAnimation = loadAnimation(lilypad1, lilypad2);
 }
@@ -180,5 +180,5 @@ function mainMenu() {
 }
 
 function openResume() {
-  window.open("../images/YanxinJiang_Resume.pdf");
+  window.open("../images/Yanxin-Jiang_Resume.pdf");
 }

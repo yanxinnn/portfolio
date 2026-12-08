@@ -1,0 +1,298 @@
+---
+title: "Lifecycle Recovery Journeys"
+description: "Multi-channel email and SMS flows to recapture drop-offs"
+myRole: "Product Designer, Lifecycle Strategist"
+team: "3 designers, with engineering QA"
+myTools: "Figma, Braze, HTML/CSS"
+backgroundColor: "#F6F0BD"
+backgroundColorLight: "#FBF9E6"
+topBannerImage: "/images/lifecycleRecoveryJourneys/lifecycleRecoveryJourneys.png"
+bottomBannerImage: "/images/lifecycleRecoveryJourneys/lifecycleRecoveryJourneys-bot.png"
+
+prevProjectName: "Wysh Life Insurance Flow"
+prevProjectLink: "wysh-life-insurance-flow"
+nextProjectName: "Pypeline"
+nextProjectLink: "pypeline"
+---
+
+## Overview
+
+This project improved Wysh's customer recapture, turning drop-offs into policyholders by reaching out at key moments in their buying journey.
+
+<div className="text-center mx-8 md:mx-24 my-2">
+
+### I led lifecycle strategy, built a reusable HTML email design system, and launched automated email and SMS recovery journeys in Braze.
+
+</div>
+
+Buying life insurance rarely happens in one sitting. Customers often get an estimate, step away to think or talk with family, and forget to come back. By sending timely, personalized email and SMS follow-ups, we helped more prospective buyers return and finish their applications.
+
+<div className="impactCards">
+  <div
+    className="impactCard"
+    style={{ backgroundColor: frontmatter.backgroundColor }}
+  >
+    <span className="impactNumber">27%</span>
+    <span className="impactLabel">Estimate-to-quote conversion</span>
+  </div>
+  <div
+    className="impactCard"
+    style={{ backgroundColor: frontmatter.backgroundColor }}
+  >
+    <span className="impactNumber">48%</span>
+    <span className="impactLabel">Quote-to-policy conversion</span>
+  </div>
+  <div
+    className="impactCard"
+    style={{ backgroundColor: frontmatter.backgroundColor }}
+  >
+    <span className="impactNumber">40%</span>
+    <span className="impactLabel">Reduction in campaign launch time</span>
+  </div>
+</div>
+
+<div
+  className="projectColorBlock"
+  style={{ backgroundColor: frontmatter.backgroundColorLight }}
+>
+
+## Problem
+
+When I audited Wysh’s existing Braze setup, I found two core problems:
+
+- **Gaps in recapture strategy and flows.** Users who abandoned their application after getting a quote received repetitive, generic reminders, while warm leads (those who left after an initial estimate or went inactive for 60+ days) received no follow-up at all.
+
+- **Bottlenecks in email templates and development.** Braze’s default drag-and-drop blocks limited layout control, making it slow and difficult to build responsive, on-brand emails.
+
+</div>
+
+<br />
+
+## Process
+
+### 1. Mapping the messaging ecosystem
+
+First, I mapped every touchpoint from account creation through post-purchase billing. Viewing transactional and marketing messages side by side helped me see the full cadence and revealed critical gaps where we were losing touch with prospective buyers.
+
+<br />
+
+<ImageContainer
+  images={[
+    "/images/lifecycleRecoveryJourneys/lifecycleRecoveryJourneys_map.png",
+  ]}
+  description="End-to-end lifecycle map pinpointing buyer drop-off gaps."
+  className="max-w-2xl"
+  bordered
+  shadowed
+/>
+
+<br />
+
+### 2. Researching optimal cadence and message theming
+
+To make sure our follow-ups felt helpful rather than pushy, I researched lifecycle best practices and worked with the product team to define our timing and content strategy.
+
+- **Balancing urgency with space.** Because life insurance is a considered purchase, we mapped out delay windows that caught high-intent users quickly while giving early shoppers breathing room to think it through.
+
+- **Aligning themes to user mindset.** We tailored messaging angles to match each stage of the decision, addressing common questions early on and shifting to low-pressure, seasonal check-ins months later.
+
+<br />
+
+### 3. Building a reusable HTML email design system
+
+To bypass Braze’s rigid default blocks, I coded custom HTML/CSS templates for full visual and layout control.
+
+- **Composable email components.** I built reusable headers, policy summary cards, benefit callouts, and CTA blocks that could be mixed and matched across campaigns.
+
+- **Adopted across consumer and B2B flows.** Beyond upgrading our consumer recovery journeys, Business Development adopted the system for B2B outreach, maintaining brand consistency and cutting campaign launch times by 40%.
+
+<br />
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-8 items-start">
+  <ImageContainer
+    images={[
+      "/images/lifecycleRecoveryJourneys/lifecycleRecoveryJourneys_email-design-system.png",
+    ]}
+    description="Custom HTML components for consumer and B2B emails."
+    bordered
+    shadowed
+  />
+  <ImageContainer
+    images={[
+      "/images/lifecycleRecoveryJourneys/lifecycleRecoveryJourneys_code.png",
+    ]}
+    description="HTML/CSS code and preview of a reusable block."
+    bordered
+    shadowed
+  />
+</div>
+
+<br />
+
+### 4. A/B testing send times and subject lines
+
+Since an email only drives conversions if it gets opened, I ran A/B tests in Braze to test two key variables:
+
+- **Subject and pre-header copy.** I experimented with different messaging angles on the first things users see in their inbox to maximize open rates.
+
+- **Send cadence and timing.** I tested different delay windows post-drop-off, comparing rapid follow-ups against ones spread out over a month, to find the sweet spot between high engagement and inbox fatigue.
+
+<br />
+
+<div
+  className="projectColorBlock"
+  style={{ backgroundColor: frontmatter.backgroundColorLight }}
+>
+
+## Key Decisions
+
+### Overhauling the post-quote recovery campaign
+
+<br />
+
+<div 
+  className="frictionCard" 
+  style={{ "--background-color": frontmatter.backgroundColor }}
+>
+
+#### The Friction
+
+- **Generic copy and buried CTAs.** Users who completed underwriting had already invested significant effort, yet our existing post-quote emails relied on dense text and unclear next steps that failed to bridge the final gap to conversion.
+
+</div>
+
+<br />
+
+#### The Fix
+
+- **Dynamic quote summaries via custom HTML blocks.** I rebuilt the post-quote email and SMS sequence to dynamically pull in each user’s quote details, reinforce key policy benefits, and drive focus to a single CTA.
+
+<br />
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-10 items-start max-w-lg mx-auto">
+  <ImageContainer
+    images={[
+      "/images/lifecycleRecoveryJourneys/lifecycleRecoveryJourneys_quote-old.png",
+    ]}
+    description="Before: Generic post-quote email."
+    bordered
+    shadowed
+  />
+  <ImageContainer
+    images={[
+      "/images/lifecycleRecoveryJourneys/lifecycleRecoveryJourneys_quote-new.png",
+    ]}
+    description="After: Dynamic quote summary with a clear title."
+    bordered
+    shadowed
+  />
+</div>
+
+<br />
+
+<ImageContainer
+  images={[
+    "/images/lifecycleRecoveryJourneys/lifecycleRecoveryJourneys_quote-journey.png",
+  ]}
+  description="Multi-channel post-quote recovery flow mapping email and SMS cadence, timing, and messaging themes."
+  className="max-w-3xl"
+  bordered
+  shadowed
+/>
+
+<br />
+
+<div className="text-center mx-8 md:mx-24 my-2">
+
+### Personalized messaging and stronger visual hierarchy drove a 48% quote-to-policy conversion rate.
+
+</div>
+
+<br />
+
+<hr className="divider" />
+
+### Launching a top-of-funnel post-estimate journey
+
+<br />
+
+<div 
+  className="frictionCard" 
+  style={{ "--background-color": frontmatter.backgroundColor }}
+>
+
+#### The Friction
+
+- **Zero post-estimate follow-up.** Early-stage shoppers who created an account to explore coverage rates, but dropped off before starting underwriting, received no outreach to bring them back.
+
+</div>
+
+<br />
+
+#### The Fix
+
+- **Targeted post-estimate campaign.** I built an automated email and SMS sequence that demystifies underwriting, highlights how quick it is to lock in an official quote, and guides users back to finish their application.
+
+<div className="text-center mx-8 md:mx-24 my-2">
+
+### Adding a post-estimate recovery flow drove a 27% estimate-to-quote conversion rate.
+
+</div>
+
+<br />
+
+<ImageContainer
+  images={[
+    "/images/lifecycleRecoveryJourneys/lifecycleRecoveryJourneys_estimate-journey.png",
+  ]}
+  description="Post-estimate Braze flow guiding hesitant shoppers from an estimate to a quote."
+  className="max-w-3xl"
+  bordered
+/>
+
+<br />
+
+<hr className="divider" />
+
+### 3. Re-engaging inactive users with seasonal campaigns
+
+<br />
+
+<div 
+  className="frictionCard" 
+  style={{ "--background-color": frontmatter.backgroundColor }}
+>
+
+#### The Friction
+
+- **No long-term follow-up.** Life insurance is rarely an impulse purchase, yet users who received an estimate or quote and went inactive for 60+ days stopped hearing from us completely.
+
+</div>
+
+<br />
+
+#### The Fix
+
+- **Automated seasonal re-engagement.** I built an inactive user flow in Braze that enrolls cold leads into a year-round campaign tied to holidays and key financial moments (like tax season), keeping Wysh top-of-mind with timely, low-pressure reminders.
+
+<br />
+
+<ImageContainer
+  images={[
+    "/images/lifecycleRecoveryJourneys/lifecycleRecoveryJourneys_seasonal.png",
+  ]}
+  description="Year-round seasonal emails for re-engaging cold leads."
+  bordered
+/>
+
+</div>
+
+<br />
+
+## Reflections and Learnings
+
+Working on lifecycle messaging with a product design mindset made me think much more about user experience beyond the app itself. Here are my top takeaways:
+
+- **Design for how people feel between sessions.** Buying life insurance is a big decision that happens offline, often over weeks of thinking and talking with family. Tailoring our messaging to a user's mindset after they get an estimate versus months later helped me design emails that felt relevant rather than pushy.
+
+- **Communications are part of the product.** Users don't separate transactional emails, marketing messages, and the checkout flow into different interactions. Designing them together kept the whole experience feeling consistent.

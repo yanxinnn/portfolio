@@ -1,0 +1,314 @@
+---
+title: "Wysh Life Insurance Flow"
+description: "Turning high-friction forms into a trusted purchase experience"
+myRole: "Product Designer, UX Researcher"
+team: "3 designers, working with engineering"
+myTools: "Figma, UserBrain"
+backgroundColor: "#F9DCD2"
+backgroundColorLight: "#FCF1ED"
+topBannerImage: "/images/wyshLifeInsuranceFlow/wyshLifeInsuranceFlow.png"
+bottomBannerImage: "/images/wyshLifeInsuranceFlow/wyshLifeInsuranceFlow-bot.png"
+
+prevProjectName: "Internal Tools Design System"
+prevProjectLink: "internal-tools-design-system"
+nextProjectName: "Lifecycle Recovery Journeys"
+nextProjectLink: "lifecycle-recovery-journeys"
+---
+
+## Overview
+
+This project improved Wysh's life insurance application, making it easier for customers to go from an initial coverage estimate through underwriting to buying a policy.
+
+<div className="text-center mx-8 md:mx-24 my-2">
+
+### I translated user research into design system updates and redesigned key screens, from core form components to the confirmation page.
+
+</div>
+
+To identify where users were getting stuck, our 3-person design team ran remote think-aloud tests across the end-to-end experience. We uncovered over a dozen usability snags and worked closely with engineering to turn those insights into a smoother, more trustworthy flow.
+
+<div className="impactCards">
+  <div
+    className="impactCard"
+    style={{ backgroundColor: frontmatter.backgroundColor }}
+  >
+    <span className="impactNumber">67%</span>
+    <span className="impactLabel">Reduction in form errors</span>
+  </div>
+  <div
+    className="impactCard"
+    style={{ backgroundColor: frontmatter.backgroundColor }}
+  >
+    <span className="impactNumber">12+</span>
+    <span className="impactLabel">High-impact friction points fixed</span>
+  </div>
+  <div
+    className="impactCard"
+    style={{ backgroundColor: frontmatter.backgroundColor }}
+  >
+    <span className="impactNumber">8</span>
+    <span className="impactLabel">
+      Usability tests conducted with target customers
+    </span>
+  </div>
+</div>
+
+<div
+  className="projectColorBlock"
+  style={{ backgroundColor: frontmatter.backgroundColorLight }}
+>
+
+## Problem
+
+**Buying life insurance requires high trust, making users hyper-sensitive to friction.**
+
+<br />
+
+Because customers must share deeply personal and health-related details, even minor usability or comprehension issues in Wysh’s application flow can quickly trigger uncertainty and cause users to abandon the process. To address this, we initiated a targeted review of the application to uncover these issues and make the end-to-end form experience clearer, faster, and more trustworthy.
+
+</div>
+
+<br />
+
+## Process
+
+### 1. Defining the task goals
+
+Before recruiting users, our design team aligned on three specific areas to evaluate:
+
+- **Landing page clarity:** Does the partner messaging feel trustworthy, and do users scroll past the hero?
+- **Estimate widget:** How easily can users interact with the calculator to get a coverage quote?
+- **Onboarding friction:** Where do users hit confusing terminology, unexpected behavior, or drop-offs from account creation through checkout?
+
+<br />
+
+### 2. Running remote think-aloud tests
+
+We observed 8 desktop users (ages 35–50) who already owned life insurance, matching Wysh's demographic, as they worked through the application flow.
+
+- **Scenario:** Participants were told their MyBank savings account included $5,000 in free coverage. After clicking an offer link inside their MyBank portal to buy additional coverage, they arrived at Wysh's landing page.
+
+<br />
+
+<ImageContainer
+  images={["/images/wyshLifeInsuranceFlow/wyshLifeInsuranceFlow_flow.png"]}
+  description="End-to-end application flow tested with 8 participants, from initial estimate to confirmation."
+  bordered
+  shadowed
+/>
+
+<br />
+
+### 3. Synthesizing and prioritizing findings
+
+While the core underwriting questions went smoothly, the form elements and purchase confirmation page were the main sources of friction. We logged all the usability issues from the recordings, then worked with engineering to prioritize the high-impact fixes.
+
+<br />
+
+<div
+  className="projectColorBlock"
+  style={{ backgroundColor: frontmatter.backgroundColorLight }}
+>
+
+## Key Decisions
+
+### Improving form validation and usability
+
+<br />
+
+<div className="frictionCard" style={{ "--background-color": frontmatter.backgroundColor }}>
+
+#### The Friction
+
+- **Repeated form errors across three screens.** Missing instructions, silent disabled buttons, and autofill that broke validation left people stuck without knowing what to fix.
+
+</div>
+
+<br />
+
+#### The Fix
+
+We improved our shared form components so core validation improvements applied across the entire flow, alongside targeted fixes on high-friction screens:
+
+- **Active primary buttons.** Primary buttons stay clickable to flag every missing field with specific inline errors. Supporting copy was moved below the CTA on key screens so the button is more discoverable.
+- **Self-explanatory fields.** Kept helper text visible across all states so rules never disappear, added asterisks to required fields, and replaced jargon with familiar language.
+- **Autofill protection.** Disabled autofill on fields like 'Legal Name' and 'Address', where browser and password manager tools broke validation.
+
+<div className="text-center mx-8 md:mx-24 my-2">
+  ### These updates reduced form errors by 67% across the purchase flow.
+</div>
+
+<br />
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-10 items-start">
+  <ImageContainer
+    images={[
+      "/images/wyshLifeInsuranceFlow/wyshLifeInsuranceFlow_form-before.png",
+    ]}
+    description="Before: Disabled CTA blocks users' progress without explaining what is missing."
+    bordered
+    shadowed
+  />
+  <ImageContainer
+    images={[
+      "/images/wyshLifeInsuranceFlow/wyshLifeInsuranceFlow_form-after.png",
+    ]}
+    description="After: Active CTA triggers specific inline errors."
+    bordered
+    shadowed
+  />
+</div>
+
+<br />
+
+<div className="grid grid-cols-1 sm:grid-cols-[2fr_1fr] gap-6 md:gap-10 items-start mt-8">
+  <ImageContainer
+    images={[
+      "/images/wyshLifeInsuranceFlow/wyshLifeInsuranceFlow_password-before-empty.png",
+      "/images/wyshLifeInsuranceFlow/wyshLifeInsuranceFlow_password-before-error.png",
+    ]}
+    description="Before: Password helper text disappeared in error states."
+    bordered
+    shadowed
+  />
+  <ImageContainer
+    images={[
+      "/images/wyshLifeInsuranceFlow/wyshLifeInsuranceFlow_password-states.png",
+    ]}
+    description="After: Helper text stays visible across empty, focused, and error states."
+    bordered
+    shadowed
+  />
+</div>
+
+<br />
+
+<hr className="divider" />
+
+### Designing a receipt-styled confirmation screen
+
+<br />
+
+<div className="frictionCard" style={{ "--background-color": frontmatter.backgroundColor }}>
+
+#### The Friction
+
+- **Unclear payment status.** After buying a policy, users landed on a vague prompt to 'finish some final setup stuff' with no proof of purchase or a way to download their policy, leaving them anxious about whether they were actually covered.
+
+<br />
+
+<div
+  className="quoteBlock"
+  style={{
+    "--quote-color": frontmatter.backgroundColor,
+    backgroundColor: "color-mix(in srgb, white 40%, transparent)",
+  }}
+>
+  <span aria-hidden="true" className="quoteMark" />
+  <div className="quoteBody">
+    <span className="quoteText">
+      Wait... is this our confirmation page? Because that does not look like a
+      confirmation page.
+    </span>
+    <span className="quoteSpeaker">— Melinda T., 41</span>
+  </div>
+</div>
+
+</div>
+
+<br />
+
+#### The Fix
+
+I redesigned the post-purchase screen to look like a clear receipt:
+
+- **Clear confirmation.** Replaced the vague setup prompt with: 'Your policy is now active.'
+
+- **Policy details in one place.** Grouped the policy number, coverage amount, term length, monthly premium, and payment date into a single summary card.
+
+- **Direct policy download.** Added a prominent link to download a copy of the policy right away.
+
+<br />
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-10 items-start">
+  <ImageContainer
+    images={[
+      "/images/wyshLifeInsuranceFlow/wyshLifeInsuranceFlow_confirmation-before.png",
+    ]}
+    description="Before: Vague copy and CTA button make it look like the purchase isn't finished."
+    bordered
+    shadowed
+  />
+  <ImageContainer
+    images={[
+      "/images/wyshLifeInsuranceFlow/wyshLifeInsuranceFlow_confirmation-after.png",
+    ]}
+    description="After: Receipt-style confirmation with policy details and direct download."
+    bordered
+    shadowed
+  />
+</div>
+
+<br />
+
+<hr className="divider" />
+
+### Fixing landing page cutoffs and estimate accuracy
+
+<br />
+
+<div 
+  className="frictionCard" 
+  style={{ "--background-color": frontmatter.backgroundColor }}
+>
+
+#### The Friction
+
+- **Cut-off layouts.** Full-height hero sections hid content below the fold, and the estimate widget overflowed smaller desktop screens.
+
+- **Confusing health vs. smoker options.** Grouping 'I'm a smoker' with health ratings led smokers who considered themselves healthy to pick 'Excellent', resulting in artificially low estimates and unexpectedly higher quotes.
+
+</div>
+
+<br />
+
+#### The Fix
+
+- **Responsive hero and widget scaling.** Hero height and spacing was adjusted so key trust signals and the primary CTA remain visible above the fold on smaller viewports.
+
+- **Separated tobacco use from health class.** Smoking status is now a yes/no toggle outside of general health ratings, removing guesswork and giving smokers accurate estimates upfront.
+
+<br />
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-10 items-start">
+  <ImageContainer
+    images={[
+      "/images/wyshLifeInsuranceFlow/wyshLifeInsuranceFlow_landing-before.png",
+    ]}
+    description="Before: Full-height hero leaves no visual cue to scroll, and 'Smoker' is grouped inside general health options."
+    bordered
+    shadowed
+  />
+  <ImageContainer
+    images={[
+      "/images/wyshLifeInsuranceFlow/wyshLifeInsuranceFlow_landing-after.png",
+    ]}
+    description="After: Compact hero reveals content below the fold to invite scrolling, with a separate smoking toggle."
+    bordered
+    shadowed
+  />
+</div>
+
+</div>
+
+<br />
+
+## Reflections and Learnings
+
+We went into testing expecting the technical underwriting questions to trip people up, but instead, found that form bugs and autofill conflicts caused the biggest headaches. Here are my top takeaways:
+
+- **Test with real browsers.** Users had password managers and autofill extensions that broke our forms. Testing with common tools is now part of our QA checklist.
+
+- **The confirmation is part of the purchase.** A transaction isn't finished until customers know it went through. Giving the receipt screen the same attention as the rest of the checkout flow cleared up post-purchase confusion.
+
+- **Responsive isn't the same as visible.** Responsive layouts can still push key content below the fold. I now pay closer attention to make sure critical info and CTAs remain visible on smaller viewports.

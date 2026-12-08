@@ -1,9 +1,8 @@
-import React, { useEffect } from "react";
 import { readFileSync, readdirSync } from "fs";
 import { notFound } from "next/navigation";
 import { join } from "path";
 import { compileMDX } from "next-mdx-remote/rsc";
-import Link from "next/link";
+import LogoLink from "@/components/LogoLink";
 import { ImageContainer } from "@/components/ImageContainer";
 import { VideoContainer } from "@/components/VideoContainer";
 import { ProjectBotNav } from "@/components/ProjectBotNav";
@@ -43,7 +42,7 @@ export default async function Page(props: PageProps) {
       process.cwd(),
       "src",
       "projects",
-      props.params.name
+      props.params.name,
     ).concat(".mdx");
     const file = readFileSync(path);
     const text = file.toString("utf8");
@@ -51,33 +50,17 @@ export default async function Page(props: PageProps) {
     const { content, frontmatter } = await compileMDX<PageMeta>({
       source: text,
       components: {
-        // Section titles
-        h1: (props) => (
-          <h1 className="font-medium text-[1.75rem] md:text-[2rem] inline-block mt-12">
-            {props.children}
-            <div
-              className="h-[0.3125rem] w-full mt-0.5 mb-6"
-              style={{ backgroundColor: frontmatter.backgroundColor }}
-            ></div>
-          </h1>
-        ),
-        // Section subtitles (with top padding)
+        // Section title
         h2: (props) => (
-          <p className="text-xl md:text-2xl font-semibold pt-10 pb-6">
+          <h2 className="text-[1.6875rem] font-semibold pb-6">
             {props.children}
-          </p>
-        ),
-        // Spotlight centered text
-        h3: (props) => (
-          <p className="text-xl md:text-2xl text-center py-8 leading-9 font-medium mx-8 md:mx-16">
-            {props.children}
-          </p>
-        ),
-        // Section subtitle (without top padding)
-        h4: (props) => (
-          <p className="text-xl md:text-2xl font-semibold pb-6">
-            {props.children}
-          </p>
+            <span
+              className="block h-1 w-12 rounded-full mt-2"
+              style={{
+                backgroundColor: frontmatter.backgroundColor,
+              }}
+            />
+          </h2>
         ),
         // Bullet point indent
         ul: (props) => (
@@ -95,72 +78,77 @@ export default async function Page(props: PageProps) {
     });
 
     return (
-      <div className="flex flex-col">
+      <div
+        className="flex flex-col"
+        style={
+          {
+            "--project-color": frontmatter.backgroundColor,
+          } as React.CSSProperties
+        }
+      >
         {/* Header */}
         <div>
           <div
             className="header"
             style={{ backgroundColor: frontmatter.backgroundColor }}
           >
-            <Link href="/" className="logo fixed">
-              YJ
-            </Link>
+            <LogoLink />
           </div>
 
           {/* Project banner */}
           <div
-            className="flex flex-wrap justify-center items-center gap-16 pt-8 pb-32 px-4 md:px-8 lg:px-12"
+            className="pt-4 md:pt-0 pb-20 px-4 sm:px-8 lg:px-[max(calc((100%-56rem)/2),_3rem)]"
             style={{ backgroundColor: frontmatter.backgroundColor }}
           >
-            <div className="flex flex-col gap-4 max-w-auto lg:max-w-60 text-center lg:text-left">
-              <h1>{frontmatter.title as string}</h1>
-              <h4>{frontmatter.description as string}</h4>
+            <div className="flex flex-col lg:flex-row justify-between items-center gap-2 lg:gap-12">
+              <div className="flex flex-col gap-4 max-w-prose lg:max-w-80 text-center lg:text-left">
+                <h1>{frontmatter.title as string}</h1>
+                <p className="text-stone-550 text-base md:text-lg leading-6 md:leading-7">
+                  {frontmatter.description as string}
+                </p>
+              </div>
+              <ImageContainer
+                className="w-full md:max-w-[32rem] bg-cover"
+                images={[frontmatter.topBannerImage]}
+              />
             </div>
-            <ImageContainer
-              className={"bg-cover md:max-w-[32rem]"}
-              images={[frontmatter.topBannerImage]}
-            />
           </div>
         </div>
 
         {/* Project stats */}
-        <div className="flex flex-wrap gap-x-16 gap-y-6 w-fit place-self-center -mt-12 bg-white items-center py-5 px-6 shadow-md rounded-lg mx-8 md:mx-12">
-          <div className="flex flex-col gap-2 max-w-[12rem]">
-            <h3 className="projectStatsLabel">My Role</h3>
-            <p className="projectStatsText whitespace-pre-wrap">
-              {frontmatter.myRole}
-            </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-12 gap-y-6 self-stretch -mt-20 lg:-mt-12 mb-12 bg-white pt-4 pb-5 px-6 shadow-md rounded-lg mx-4 sm:mx-8 lg:mx-[max(calc((100%-56rem)/2),_3rem)]">
+          <div className="flex flex-col">
+            <h4 className="projectStatsLabel">My Role</h4>
+            <div className="projectStatsText">{frontmatter.myRole}</div>
           </div>
 
-          <div className="flex flex-col gap-2 self-start max-w-[13rem]">
-            <h3 className="projectStatsLabel">Team</h3>
-            <p className="projectStatsText whitespace-pre-wrap">
-              {frontmatter.team}
-            </p>
+          <div className="flex flex-col">
+            <h4 className="projectStatsLabel">Team</h4>
+            <div className="projectStatsText">{frontmatter.team}</div>
           </div>
 
-          <div className="flex flex-col gap-2 self-start max-w-[22rem]">
-            <h3 className="projectStatsLabel">My Tools</h3>
-            <p className="projectStatsText whitespace-pre-wrap">
-              {frontmatter.myTools}
-            </p>
+          <div className="flex flex-col">
+            <h4 className="projectStatsLabel">My Tools</h4>
+            <div className="projectStatsText">{frontmatter.myTools}</div>
           </div>
         </div>
 
-        {/* Project dependent content */}
-        <div className="*:px-4 sm:*:px-8 lg:*:px-[max(calc((100%-56rem)/2),_3rem)] pb-16">
+        <div className="*:px-4 sm:*:px-8 lg:*:px-[max(calc((100%-56rem)/2),_3rem)] pb-10">
           {content}
         </div>
 
         {/* Bottom banner */}
         <div
-          className={`flex justify-center ${
+          className={`flex justify-center px-4 sm:px-8 ${
             frontmatter.bottomBannerContentSpecs ?? ""
           }`}
           style={{ backgroundColor: frontmatter.backgroundColor }}
         >
           {frontmatter.bottomBannerImage && (
-            <img src={frontmatter.bottomBannerImage} />
+            <ImageContainer
+              wrapperClassName="w-full max-w-4xl p-0"
+              images={[frontmatter.bottomBannerImage]}
+            />
           )}
 
           {frontmatter.bottomBannerVideo && (
@@ -212,7 +200,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata(props: PageProps) {
   const path = join(process.cwd(), "src", "projects", props.params.name).concat(
-    ".mdx"
+    ".mdx",
   );
   const file = readFileSync(path);
   const text = file.toString("utf8");
@@ -222,6 +210,6 @@ export async function generateMetadata(props: PageProps) {
   });
 
   return {
-    title: `${frontmatter.title} • Yanxin Jiang Portfolio`,
+    title: `${frontmatter.title} • Naomi Jiang Portfolio`,
   } satisfies Metadata;
 }

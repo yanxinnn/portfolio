@@ -23,30 +23,58 @@
 
   /* page title */
   h1 {
-    @apply font-header font-bold text-3xl md:text-4xl leading-[2.875rem];
+    @apply font-header leading-10 text-stone-600 font-semibold text-3xl md:text-4xl;
   }
 
-  /* project card title */
+  /* section title */
   h2 {
-    @apply font-header text-2xl font-medium;
+    @apply font-header text-2xl font-semibold text-stone-600;
   }
 
-  /* project card tag */
+  /* subsection title */
   h3 {
-    @apply px-3 tracking-wider text-sm font-body uppercase text-stone-500 font-medium leading-7;
+    @apply text-[1.375rem] leading-9 font-medium text-stone-600 py-4;
   }
 
-  /* home page subtitle */
+  /* caption */
   h4 {
-    @apply font-body text-lg md:text-xl;
+    @apply text-xs font-body leading-7 text-stone-500 font-medium uppercase tracking-wide;
+  }
+
+  p,
+  ol,
+  ul,
+  li {
+    @apply font-body text-sm leading-6 sm:text-base sm:leading-7;
   }
 
   p {
-    @apply font-body leading-8 font-normal text-base sm:text-lg;
+    @apply font-normal;
+  }
+
+  /* lists  */
+  ol {
+    @apply list-decimal list-outside;
+  }
+
+  ol li {
+    @apply ml-8 sm:ml-10 mt-2.5 leading-7 sm:leading-8;
+  }
+
+  ol li::marker {
+    @apply font-bold text-stone-550;
+  }
+
+  ul {
+    @apply list-disc list-outside;
+  }
+
+  ul li {
+    @apply ml-8 sm:ml-10 mt-2.5 leading-7 sm:leading-8;
   }
 
   button {
-    @apply font-body font-medium text-lg rounded-lg py-4 px-5;
+    @apply font-body font-medium text-base rounded-lg py-3.5 px-5;
   }
 
   ::selection {
@@ -60,22 +88,86 @@
     @apply font-header self-stretch flex px-4 sm:px-8 md:px-12 py-4 sm:py-6;
   }
   .logo {
-    @apply font-bold text-2xl tracking-wider hover:text-lightAccent-300;
+    @apply font-bold text-2xl tracking-wider hover:text-lightAccent-300 inline-flex items-center justify-center w-14 h-14 rounded-full;
   }
   .textGradient:hover {
     background: linear-gradient(to right, #c8f6fa, #ffd8e4);
     @apply rounded-[4px] py-0.5;
   }
+  .divider {
+    @apply border-t border-stone-300 my-8 w-full;
+  }
+
   /* Projects */
   .projectStatsLabel {
-    @apply pl-0 text-stone-400 leading-5 font-semibold;
+    @apply text-stone-450;
   }
   .projectStatsText {
-    @apply text-base leading-7;
+    @apply font-body text-sm leading-6 text-stone-600 whitespace-pre-wrap;
   }
   .projectColorBlock {
-    @apply bg-[#D9DDE1] h-fit pb-12 mx-0 mt-12;
+    @apply bg-stone-100 py-10 my-6;
   }
+
+  /* Impact cards */
+  .impactCards {
+    @apply grid grid-cols-1 sm:grid-cols-3 gap-5 mt-8 mb-14;
+  }
+  .impactCard {
+    @apply rounded-xl p-6 flex flex-col gap-1;
+  }
+  .impactNumber {
+    @apply font-header font-bold text-2xl md:text-3xl text-stone-600;
+  }
+  .impactLabel,
+  .impactLabel p {
+    @apply font-body text-sm leading-6 text-stone-550;
+  }
+
+  /* Cards */
+  .frictionCard {
+    @apply relative overflow-hidden grid grid-cols-1 justify-items-start rounded-xl p-6 pl-7;
+    background-color: color-mix(
+      in srgb,
+      var(--background-color) 80%,
+      transparent
+    );
+  }
+
+  /* Stack vertically on mobile */
+  @media (max-width: 640px) {
+    .splitCallout {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+  }
+
+  /* Quote block */
+  .quoteBlock {
+    --resolved-quote-color: oklch(
+      from color-mix(in srgb, var(--quote-color) 90%, #000000) l calc(c * 2) h
+    );
+    @apply border-l-4 p-6 rounded-r-lg flex flex-col sm:flex-row items-start gap-3 sm:gap-2;
+    border-left-color: var(--resolved-quote-color);
+  }
+  .quoteMark {
+    @apply w-20 h-14 -my-2 sm:-mr-3 shrink-0;
+    background-color: var(--resolved-quote-color);
+    -webkit-mask: url("/images/quoteMark.svg") no-repeat left top / contain;
+    mask: url("/images/quoteMark.svg") no-repeat left top / contain;
+  }
+  .quoteBody {
+    @apply flex flex-col gap-2;
+  }
+  .quoteBlock p,
+  .quoteText {
+    @apply font-medium text-sm md:text-base leading-6 md:leading-7 text-stone-600;
+  }
+  .quoteSpeaker {
+    @apply pt-2 font-body text-xs md:text-sm text-stone-500 not-italic;
+  }
+
+  /* Other */
   .embed_documentation_footer--documentationFooter--cRlI0 {
     @apply visible;
   }

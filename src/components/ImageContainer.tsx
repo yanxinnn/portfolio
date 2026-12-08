@@ -5,7 +5,9 @@ type ImageContainerProps = {
   images: string[];
   description?: string;
   bordered?: boolean;
+  shadowed?: boolean;
   className?: string;
+  wrapperClassName?: string;
 };
 
 export function ImageContainer(props: ImageContainerProps) {
@@ -34,20 +36,24 @@ export function ImageContainer(props: ImageContainerProps) {
   }, [fullscreenImage]);
 
   return (
-    <div className="flex flex-col gap-4 items-center pt-2 pb-6">
-      <div className="self-stretch grid grid-flow-row sm:grid-flow-col gap-8 sm:gap-4 place-content-center">
+    <div
+      className={`flex flex-col gap-4 items-center ${
+        props.wrapperClassName ?? "pt-2 pb-6"
+      }`}
+    >
+      <div className="w-full grid grid-flow-row sm:grid-flow-col sm:auto-cols-fr justify-items-center gap-8 sm:gap-4">
         {/* Images */}
         {props.images.map((image) => (
           <div
             key={image}
-            className={`cursor-pointer ${props.className || ""}`}
+            className={`w-full cursor-pointer ${props.className || ""}`}
             onClick={() => handleImageClick(image)}
           >
             <img
               src={image}
-              className={
-                props.bordered ? "rounded-lg border border-[#D9DDE1]" : ""
-              }
+              className={`w-full h-auto block ${
+                props.bordered ? "rounded-lg border border-stone-200" : ""
+              } ${props.shadowed ? "shadow-sm" : ""}`}
               alt={props.description}
             />
           </div>
@@ -56,7 +62,7 @@ export function ImageContainer(props: ImageContainerProps) {
 
       {/* Description */}
       {props.description && (
-        <p className="font-body italic text-sm font-medium text-stone-400 text-center">
+        <p className="font-body italic text-sm font-medium text-stone-450 text-center">
           {props.description}
         </p>
       )}
