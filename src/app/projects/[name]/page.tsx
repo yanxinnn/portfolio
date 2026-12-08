@@ -8,7 +8,6 @@ import { VideoContainer } from "@/components/VideoContainer";
 import { ProjectBotNav } from "@/components/ProjectBotNav";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
 import { Metadata } from "next";
-import { serialize } from "next-mdx-remote/serialize";
 
 type PageProps = {
   params: {
@@ -74,6 +73,7 @@ export default async function Page(props: PageProps) {
       },
       options: {
         parseFrontmatter: true,
+        blockJS: false,
       },
     });
 
@@ -205,8 +205,11 @@ export async function generateMetadata(props: PageProps) {
   const file = readFileSync(path);
   const text = file.toString("utf8");
 
-  const { frontmatter } = await serialize<any, PageMeta>(text, {
-    parseFrontmatter: true,
+  const { frontmatter } = await compileMDX<PageMeta>({
+    source: text,
+    options: {
+      parseFrontmatter: true,
+    },
   });
 
   return {
